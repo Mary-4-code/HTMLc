@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contrôle html</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+
+
+<body>
+
+    <header>
+        <nav>
+            <ul>
+                <li style="background-color: #5DADE2; color: white;"><a href="#">Accueil</a></li> 
+                <li><a href="#">Contactez-moi</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        
+        <section class="section1">
+            <img src="https://via.placeholder.com/150/0000FF/808080?text=Image+random+1" alt="Image 1">
+            <p>Mettre du texte random ici. Ce paragraphe est le premier de la section 1. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <p>Mettre du texte random ici. Ce paragraphe est le second de la section 1. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </section>
+
+        <section class="section2">
+            <img src="https://via.placeholder.com/150/FF5733/FFFFFF?text=Image+random+2" alt="Image 2">
+            
+            <div class="form-container">
+                <form id="contactForm">
+                    <label for="nom">Nom :</label>
+                    <input type="text" id="nom" name="nom" required>
+                    
+                    <label for="email">Email :</label>
+                    <input type="email" id="email" name="email" required>
+                    
+                    <button type="submit" id="submitButton">Validez</button>
+                </form>
+
+                <p id="successMessage" class="hidden" style="color: green;">Votre demande est bien envoyée !</p>
+                <p id="errorMessage" class="hidden" style="color: red;">Vos informations ne sont pas correctes.</p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Page web faite par **&lt;premier_prenom&gt;** venant de la base de données Php</p> 
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            const nom = document.getElementById('nom').value;
+            const email = document.getElementById('email').value;
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+
+            // Cache les messages précédents
+            successMsg.classList.add('hidden');
+            errorMsg.classList.add('hidden');
+
+            // Vérifie si les champs sont remplis (le 'required' HTML aide, mais une vérification JS est plus complète)
+            if (nom && email) {
+                // Empêche l'envoi réel du formulaire pour l'exercice
+                event.preventDefault(); 
+                
+                // Affiche le message de succès
+                successMsg.classList.remove('hidden');
+                
+            } else {
+                // Dans un cas réel, le 'required' HTML gère ça. Ceci est un fallback/exemple.
+                event.preventDefault(); 
+                errorMsg.classList.remove('hidden');
+            }
+        });
+    </script>
+
+</body>
+</html>

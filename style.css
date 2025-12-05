@@ -1,0 +1,125 @@
+/* Réinitialisation de base */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    /* 1. Le body: max 500vh */
+    min-height: 100vh; 
+    max-height: 500vh;
+    box-sizing: border-box; /* S'assurer que le padding/border est inclus dans la taille */
+}
+
+/* --- 2. Le header (navbar) --- */
+header {
+    background-color: #F7DC6F; /* Jaune clair */
+    padding: 10px 0;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center; /* Centrer les onglets */
+}
+
+nav li {
+    background-color: #5DADE2; /* Bleu clair pour l'onglet actif */
+    border: 1px solid #1A5276;
+    margin: 0 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+nav li a {
+    text-decoration: none;
+    color: #333;
+    display: block;
+}
+
+nav li:hover {
+    background-color: #2E86C1; /* Bleu plus foncé au survol */
+}
+
+/* --- 3. Le main --- */
+main {
+    padding: 20px;
+}
+
+/* Styles pour les sections, juste pour simuler la maquette */
+.section1 {
+    background-color: #A9DFBF; /* Vert clair */
+    padding: 15px;
+    margin-bottom: 20px;
+    display: flex; /* Pour mettre l'image et les paragraphes côte à côte */
+    gap: 20px;
+}
+
+.section1 img {
+    max-width: 150px;
+    height: auto;
+}
+
+.section2 {
+    background-color: #F9E79F; /* Jaune plus soutenu */
+    padding: 15px;
+    display: flex; /* Pour aligner l'image et le formulaire */
+    gap: 20px;
+    align-items: center;
+}
+
+.section2 img {
+    max-width: 150px;
+    height: auto;
+}
+
+/* Style du formulaire */
+.form-container {
+    background-color: #F1948A; /* Rose/Rouge clair */
+    padding: 20px;
+    border: 1px solid #CB4335;
+    flex-grow: 1; /* Prendre l'espace restant */
+}
+
+form label, form input, form button {
+    display: block;
+    margin-bottom: 10px;
+}
+
+form input {
+    width: 90%;
+    padding: 8px;
+    border: 1px solid #ccc;
+}
+
+form button {
+    background-color: #D35400; /* Orange/Marron */
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Message caché (success/error) */
+.hidden {
+    display: none;
+}
+
+/* --- 4. Le footer --- */
+footer {
+    background-color: #FAD7A0; /* Couleur pêche/rose clair */
+    padding: 20px;
+    text-align: center; /* Centrage horizontal du texte */
+    position: relative; /* Pour le centrage vertical (méthode de grille/flex plus moderne) */
+    display: flex; 
+    justify-content: center; 
+    align-items: center; /* Centrage vertical du contenu */
+    min-height: 100px; /* Hauteur minimale pour le footer */
+}
+
+footer p {
+    margin: 0;
+    /* On suppose que le premier_prenom est le seul élément du premier pronom du tableau, ce qui simplifie le centrage */
+}
